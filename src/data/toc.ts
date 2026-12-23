@@ -1,7 +1,8 @@
 /**
- * Verbatim table of contents from NEUROMICON OPUS (RU, v2.2, pages 2–3).
+ * Verbatim table of contents from NEUROMICON OPUS (RU, v2.4, pages 2–3).
  * Page numbers verified directly against the attached 135-page manuscript PDF.
  */
+import { BOOK_CONFIG } from '../config';
 
 export interface ChapterItem {
   number: number;
@@ -120,9 +121,9 @@ export const BACK_MATTER: BackMatterItem[] = [
 
 export function formatTocAsPlainText(): string {
   const lines: string[] = [
-    'NEUROMICON OPUS',
-    'Искусство понимать себя и менять свою жизнь',
-    'Рабочая рукопись · русская редакция · Версия 2.2 · Части I–V (главы 1–21) и Приложение',
+    BOOK_CONFIG.title,
+    BOOK_CONFIG.subtitle,
+    BOOK_CONFIG.editionLabel,
     '',
     'СОДЕРЖАНИЕ',
     '',

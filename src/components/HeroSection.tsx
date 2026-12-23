@@ -13,7 +13,7 @@ export function HeroSection() {
       <div className="mx-auto grid max-w-5xl items-center gap-12 lg:grid-cols-[minmax(0,1.25fr)_310px] lg:gap-16">
         <div className="flex flex-col items-start">
           <p className="text-xs tracking-[0.06em] text-[#9E978B]">
-            Русская редакция · версия 2.2 · бесплатно
+            Русская редакция · версия {BOOK_CONFIG.version.replace(/^v/i, '')} · бесплатно
           </p>
 
           <h1 className="mt-5 font-serif text-[clamp(2.4rem,5.2vw,4rem)] font-normal leading-[1.08] tracking-[0.02em] text-[#ECE7DD]">
