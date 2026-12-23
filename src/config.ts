@@ -47,7 +47,7 @@ export const BOOK_CONFIG = {
    * Optional link to the public repository / source files.
    * Leave empty ('') to hide the link from the footer.
    */
-  repositoryUrl: '',
+  repositoryUrl: 'https://github.com/AlexSheff/Neuromicon_Opus',
   repositoryLabel: 'Исходники на GitHub',
 } as const;
 

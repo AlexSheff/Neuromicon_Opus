@@ -4,7 +4,8 @@
 
 ## Сайт
 
-- GitHub Pages: `https://<username>.github.io/<repo>/`
+- GitHub Pages: https://alexsheff.github.io/Neuromicon_Opus/
+- Репозиторий: https://github.com/AlexSheff/Neuromicon_Opus
 
 ## О книге
 
