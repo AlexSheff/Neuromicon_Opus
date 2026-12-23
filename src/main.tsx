@@ -26,9 +26,9 @@ class RootErrorBoundary extends Component<{ children: ReactNode }, ErrorBoundary
           className="flex min-h-screen items-center justify-center bg-[#18181A] px-6 py-12 text-[#ECE7DD]"
         >
           <div className="max-w-lg rounded-xl border border-[#34343A] bg-[#222226] p-8">
-            <h1 className="font-serif text-2xl text-[#ECE7DD]">Не удалось отобразить страницу</h1>
+            <h1 className="font-serif text-2xl text-[#ECE7DD]">Could not render the page</h1>
             <p className="mt-3 text-sm leading-relaxed text-[#B5AEA2]">
-              Произошла ошибка при отрисовке интерфейса. Попробуйте обновить страницу.
+              An unexpected error occurred while displaying the interface. Try refreshing the page.
             </p>
             <p className="mt-4 rounded-lg bg-[#18181A] p-3 font-mono text-xs text-[#D4B06A] break-words">
               {this.state.error.message}

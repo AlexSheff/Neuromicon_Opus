@@ -1,8 +1,14 @@
 import { useMemo, useState } from 'react';
 import { Check, Copy, ExternalLink } from 'lucide-react';
-import { DONATION_CONFIG, type DonationMethod } from '../config';
+import { DONATION_CONFIG, type DonationMethod, type Locale } from '../config';
+import type { Translations } from '../i18n/types';
 
 type Currency = 'USD' | 'EUR' | 'RUB';
+
+interface DonationSectionProps {
+  locale: Locale;
+  t: Translations;
+}
 
 const CURRENCY_LABELS: Record<Currency, string> = {
   USD: 'USD',
@@ -19,7 +25,7 @@ function buildPaypalUrl(baseUrl: string, amount: number | null, currency: Curren
   return `${trimmed}/${normalized}${currency}`;
 }
 
-export function DonationSection() {
+export function DonationSection({ locale, t }: DonationSectionProps) {
   const [selectedPresetId, setSelectedPresetId] = useState<string>('medium');
   const [customAmount, setCustomAmount] = useState<string>('');
   const [currency, setCurrency] = useState<Currency>('USD');
@@ -52,10 +58,12 @@ export function DonationSection() {
 
   const formattedChoice = useMemo(() => {
     if (!resolvedAmount) return '';
-    if (currency === 'RUB') return `${resolvedAmount.toLocaleString('ru-RU')} ₽`;
+    if (currency === 'RUB') {
+      return `${resolvedAmount.toLocaleString(locale === 'ru' ? 'ru-RU' : 'en-US')} ₽`;
+    }
     if (currency === 'EUR') return `${resolvedAmount} €`;
-    return `${resolvedAmount} $`;
-  }, [resolvedAmount, currency]);
+    return `$${resolvedAmount}`;
+  }, [resolvedAmount, currency, locale]);
 
   const handleCopyAddress = async (method: DonationMethod) => {
     if (!method.address) return;
@@ -75,22 +83,21 @@ export function DonationSection() {
     >
       <div className="mx-auto max-w-2xl">
         <div className="text-center">
-          <p className="text-xs tracking-[0.1em] text-[#D4B06A]">Поддержка проекта</p>
+          <p className="text-xs tracking-[0.1em] text-[#D4B06A]">{t.donation.kicker}</p>
           <h2 className="mt-3 font-serif text-[clamp(1.75rem,3vw,2.3rem)] font-normal leading-[1.22] text-[#ECE7DD]">
-            Если книга принесла пользу
+            {t.donation.heading}
           </h2>
           <p className="mt-4 text-sm leading-[1.72] text-[#B5AEA2] sm:text-base">
-            Книга остаётся бесплатной независимо от перевода. Поблагодарить автора можно любой
-            суммой — строго добровольно и после чтения.
+            {t.donation.lead}
           </p>
         </div>
 
         <div className="mt-10 rounded-2xl bg-[#222226] p-6 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="text-sm text-[#DDD5C6]">Выберите сумму</span>
+            <span className="text-sm text-[#DDD5C6]">{t.donation.chooseAmount}</span>
             <div
               role="group"
-              aria-label="Выбор валюты"
+              aria-label={t.donation.currencyAria}
               className="inline-flex rounded-lg bg-[#18181A] p-1"
             >
               {(['USD', 'EUR', 'RUB'] as Currency[]).map((curr) => (
@@ -113,14 +120,14 @@ export function DonationSection() {
 
           <div
             role="group"
-            aria-label="Пресеты суммы благодарности"
+            aria-label={t.donation.presetsAria}
             className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4"
           >
             {DONATION_CONFIG.presets.map((preset) => {
               const active = selectedPresetId === preset.id;
               const primaryLabel =
                 currency === 'USD'
-                  ? `${preset.usdAmount} $`
+                  ? `$${preset.usdAmount}`
                   : currency === 'EUR'
                     ? `${preset.eurAmount} €`
                     : preset.labelRub;
@@ -152,14 +159,14 @@ export function DonationSection() {
                   : 'border-[#323238] bg-[#1B1B1E] text-[#B5AEA2] hover:border-[#4A4A52] hover:text-[#ECE7DD]'
               }`}
             >
-              Своя сумма
+              {t.donation.customAmount}
             </button>
           </div>
 
           {isCustom && (
             <div className="mt-4">
               <label htmlFor="custom-donation-input" className="block text-xs text-[#B5AEA2]">
-                Сумма ({currency})
+                {t.donation.customLabel} ({currency})
               </label>
               <input
                 id="custom-donation-input"
@@ -169,7 +176,11 @@ export function DonationSection() {
                 inputMode="decimal"
                 value={customAmount}
                 onChange={(e) => setCustomAmount(e.target.value)}
-                placeholder={currency === 'RUB' ? 'Например, 500' : 'Например, 10'}
+                placeholder={
+                  currency === 'RUB'
+                    ? t.donation.customPlaceholderRub
+                    : t.donation.customPlaceholderOther
+                }
                 className="mt-2 min-h-[44px] w-full rounded-lg border border-[#38383F] bg-[#18181A] px-4 py-2 font-mono text-sm text-[#ECE7DD] placeholder:text-[#787268] tabular-nums focus:border-[#D4B06A] focus:outline-none"
               />
             </div>
@@ -191,16 +202,13 @@ export function DonationSection() {
                       className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-[#D4B06A] px-6 py-3 text-sm font-semibold text-[#18181A] transition-colors duration-150 hover:bg-[#DFC080]"
                     >
                       <span>
-                        Поддержать через {method.name}
+                        {t.donation.supportVia} {method.name}
                         {currency !== 'RUB' && formattedChoice ? ` · ${formattedChoice}` : ''}
                       </span>
                       <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
                     </a>
                     {currency === 'RUB' && (
-                      <p className="text-center text-xs text-[#938D82]">
-                        PayPal не принимает прямые переводы в RUB — валюту можно выбрать на
-                        открывшейся странице.
-                      </p>
+                      <p className="text-center text-xs text-[#938D82]">{t.donation.rubNote}</p>
                     )}
                   </div>
                 );
@@ -238,12 +246,12 @@ export function DonationSection() {
                         {copiedId === method.id ? (
                           <>
                             <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                            <span>Скопировано</span>
+                            <span>{t.donation.copied}</span>
                           </>
                         ) : (
                           <>
                             <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                            <span>Копировать</span>
+                            <span>{t.donation.copy}</span>
                           </>
                         )}
                       </button>

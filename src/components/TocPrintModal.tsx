@@ -1,15 +1,19 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Check, Copy, Printer, X } from 'lucide-react';
-import { formatTocAsPlainText } from '../data/toc';
+import type { Locale } from '../config';
+import { formatTocAsPlainText } from '../i18n';
+import type { Translations } from '../i18n/types';
 
 interface TocPrintModalProps {
   open: boolean;
+  locale: Locale;
+  t: Translations;
   onClose: () => void;
 }
 
-export function TocPrintModal({ open, onClose }: TocPrintModalProps) {
+export function TocPrintModal({ open, locale, t, onClose }: TocPrintModalProps) {
   const [copied, setCopied] = useState(false);
-  const plainText = useMemo(() => formatTocAsPlainText(), []);
+  const plainText = useMemo(() => formatTocAsPlainText(locale), [locale]);
 
   useEffect(() => {
     if (!open) return;
@@ -65,12 +69,12 @@ export function TocPrintModal({ open, onClose }: TocPrintModalProps) {
       <div className="print-surface flex max-h-[86vh] w-full max-w-2xl flex-col rounded-xl border border-[#34343A] bg-[#202024] text-[#ECE7DD] shadow-[0_28px_72px_rgba(0,0,0,0.55)]">
         <div className="no-print flex items-center justify-between gap-4 border-b border-[#2C2C31] px-6 py-4">
           <h2 id="toc-print-modal-title" className="font-serif text-lg font-normal text-[#ECE7DD]">
-            Оглавление для печати и копирования
+            {t.printModal.title}
           </h2>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Закрыть окно"
+            aria-label={t.printModal.closeAria}
             className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-[#A9A296] transition-colors duration-150 hover:bg-[#2A2A2F] hover:text-[#ECE7DD]"
           >
             <X className="h-4 w-4" aria-hidden="true" />
@@ -92,12 +96,12 @@ export function TocPrintModal({ open, onClose }: TocPrintModalProps) {
             {copied ? (
               <>
                 <Check className="h-3.5 w-3.5 text-[#D4B06A]" aria-hidden="true" />
-                <span>Скопировано</span>
+                <span>{t.printModal.copied}</span>
               </>
             ) : (
               <>
                 <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Копировать</span>
+                <span>{t.printModal.copy}</span>
               </>
             )}
           </button>
@@ -108,7 +112,7 @@ export function TocPrintModal({ open, onClose }: TocPrintModalProps) {
             className="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-[#D4B06A] px-4 py-2 text-xs font-semibold text-[#18181A] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#DFC080]"
           >
             <Printer className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Распечатать</span>
+            <span>{t.printModal.print}</span>
           </button>
         </div>
       </div>

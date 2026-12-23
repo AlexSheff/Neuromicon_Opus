@@ -1,7 +1,19 @@
 /**
  * Central configuration for the NEUROMICON OPUS landing page.
- * Change PDF path, file metadata, repository URL, or donation slots in this single file.
+ * Change PDF paths, file metadata, repository URL, or donation slots in this single file.
  */
+
+export type Locale = 'en' | 'ru';
+
+export interface BookEditionConfig {
+  pdfPath: string;
+  pdfDownloadName: string;
+  /** Leave undefined until the file is uploaded and exact size is known. */
+  pdfSizeLabel?: string;
+  /** Leave undefined until the file is uploaded and exact page count is known. */
+  pdfPagesCount?: number;
+  coverImagePath: string;
+}
 
 export interface DonationPreset {
   id: string;
@@ -18,37 +30,34 @@ export interface DonationMethod {
   type: 'paypal' | 'link' | 'crypto';
   url?: string;
   address?: string;
-  note?: string;
 }
 
 export const BOOK_CONFIG = {
   title: 'NEUROMICON OPUS',
-  subtitle: 'Искусство понимать себя и менять свою жизнь',
-  editionLabel: 'Рабочая рукопись · русская редакция · Версия 2.4 · Части I–V (главы 1–21) и Приложение',
   version: 'v2.4',
   year: '2026',
 
-  /**
-   * Relative path to the PDF inside `public/`.
-   * To place the file at `/assets/Neuromicon_Opus_RU.pdf`, copy it to
-   * `public/assets/Neuromicon_Opus_RU.pdf` and change `pdfPath` below.
-   */
-  pdfPath: './assets/Neuromicon_Opus_RU.pdf',
-  pdfDownloadName: 'Neuromicon_Opus_RU.pdf',
-  pdfSizeLabel: '5,1 МБ',
-  pdfPagesCount: 135,
-
-  /**
-   * Authentic cover extracted directly from page 1 of the attached PDF manuscript.
-   */
-  coverImagePath: './assets/neuromicon-opus-cover.jpg',
+  editions: {
+    en: {
+      pdfPath: './assets/Neuromicon_Opus_EN.pdf',
+      pdfDownloadName: 'Neuromicon_Opus_EN.pdf',
+      // Fill in exact size and page count after placing public/assets/Neuromicon_Opus_EN.pdf
+      coverImagePath: './assets/neuromicon-opus-cover.jpg',
+    },
+    ru: {
+      pdfPath: './assets/Neuromicon_Opus_RU.pdf',
+      pdfDownloadName: 'Neuromicon_Opus_RU.pdf',
+      pdfSizeLabel: '5,1 МБ',
+      pdfPagesCount: 135,
+      coverImagePath: './assets/neuromicon-opus-cover.jpg',
+    },
+  } satisfies Record<Locale, BookEditionConfig>,
 
   /**
    * Optional link to the public repository / source files.
    * Leave empty ('') to hide the link from the footer.
    */
   repositoryUrl: 'https://github.com/AlexSheff/Neuromicon_Opus',
-  repositoryLabel: 'Исходники на GitHub',
 } as const;
 
 export const DONATION_CONFIG = {
@@ -69,7 +78,6 @@ export const DONATION_CONFIG = {
       enabled: true,
       type: 'paypal',
       url: 'https://paypal.me/GoodProject',
-      note: 'Прямой перевод через PayPal.Me. Для USD и EUR сумма подставляется в ссылку; для RUB откроется страница без фиксированной суммы.',
     },
     {
       id: 'boosty',
@@ -77,15 +85,13 @@ export const DONATION_CONFIG = {
       enabled: false,
       type: 'link',
       url: '',
-      note: 'Слот не настроен. Укажите вашу ссылку Boosty в src/config.ts.',
     },
     {
       id: 'yoomoney',
-      name: 'ЮMoney / CloudPayments',
+      name: 'YooMoney / CloudPayments',
       enabled: false,
       type: 'link',
       url: '',
-      note: 'Слот не настроен. Укажите ссылку ЮMoney или CloudPayments в src/config.ts.',
     },
     {
       id: 'stripe',
@@ -93,15 +99,13 @@ export const DONATION_CONFIG = {
       enabled: false,
       type: 'link',
       url: '',
-      note: 'Слот не настроен. Укажите ссылку Stripe Payment Link или Ko-fi в src/config.ts.',
     },
     {
       id: 'crypto',
-      name: 'Криптовалютный адрес',
+      name: 'Crypto wallet',
       enabled: false,
       type: 'crypto',
       address: '',
-      note: 'Слот не настроен. Укажите реальный адрес кошелька и сеть в src/config.ts.',
     },
   ] as DonationMethod[],
 };
