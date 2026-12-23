@@ -24,8 +24,8 @@ export interface DonationMethod {
 export const BOOK_CONFIG = {
   title: 'NEUROMICON OPUS',
   subtitle: 'Искусство понимать себя и менять свою жизнь',
-  editionLabel: 'Рабочая рукопись · русская редакция · Версия 2.2 · Части I–V (главы 1–21) и Приложение',
-  version: 'v2.2',
+  editionLabel: 'Рабочая рукопись · русская редакция · Версия 2.4 · Части I–V (главы 1–21) и Приложение',
+  version: 'v2.4',
   year: '2026',
 
   /**
