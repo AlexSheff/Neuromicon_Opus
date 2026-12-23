@@ -4,9 +4,10 @@ import { BACK_MATTER, BOOK_PARTS } from '../data/toc';
 
 interface TocSectionProps {
   onOpenPrintModal: () => void;
+  onOpenChapter: (page: number) => void;
 }
 
-export function TocSection({ onOpenPrintModal }: TocSectionProps) {
+export function TocSection({ onOpenPrintModal, onOpenChapter }: TocSectionProps) {
   const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set(['part-1']));
 
   const togglePart = (id: string) => {
@@ -116,19 +117,24 @@ export function TocSection({ onOpenPrintModal }: TocSectionProps) {
                   </p>
                   <ol className="space-y-1">
                     {part.chapters.map((chapter) => (
-                      <li
-                        key={chapter.number}
-                        className="flex items-baseline justify-between gap-6 rounded-md px-2 py-2.5 text-sm md:text-[15px] hover:bg-[#222226]/50"
-                      >
-                        <div className="flex min-w-0 gap-3">
-                          <span className="w-16 shrink-0 font-mono text-xs leading-[1.7] text-[#938D82] tabular-nums">
-                            Глава {chapter.number}
+                      <li key={chapter.number}>
+                        <button
+                          type="button"
+                          onClick={() => onOpenChapter(chapter.page)}
+                          className="group flex w-full items-baseline justify-between gap-6 rounded-md px-2 py-2.5 text-left text-sm transition-colors duration-150 hover:bg-[#222226]/70 md:text-[15px]"
+                        >
+                          <span className="flex min-w-0 gap-3">
+                            <span className="w-16 shrink-0 font-mono text-xs leading-[1.7] text-[#938D82] tabular-nums">
+                              Глава {chapter.number}
+                            </span>
+                            <span className="leading-[1.55] text-[#ECE7DD] transition-colors duration-150 group-hover:text-[#D4B06A]">
+                              {chapter.title}
+                            </span>
                           </span>
-                          <span className="leading-[1.55] text-[#ECE7DD]">{chapter.title}</span>
-                        </div>
-                        <span className="shrink-0 font-mono text-xs text-[#938D82] tabular-nums">
-                          {chapter.page}
-                        </span>
+                          <span className="shrink-0 font-mono text-xs text-[#938D82] tabular-nums group-hover:text-[#D4B06A]">
+                            {chapter.page}
+                          </span>
+                        </button>
                       </li>
                     ))}
                   </ol>
@@ -140,14 +146,19 @@ export function TocSection({ onOpenPrintModal }: TocSectionProps) {
 
         <ul className="mt-8 divide-y divide-[#242428] px-2 sm:px-3">
           {BACK_MATTER.map((item) => (
-            <li
-              key={item.id}
-              className="flex items-baseline justify-between gap-6 py-3.5 text-sm md:text-[15px]"
-            >
-              <span className="font-serif leading-[1.5] text-[#DDD5C6]">{item.title}</span>
-              <span className="shrink-0 font-mono text-xs text-[#938D82] tabular-nums">
-                стр. {item.page}
-              </span>
+            <li key={item.id}>
+              <button
+                type="button"
+                onClick={() => onOpenChapter(item.page)}
+                className="group flex w-full items-baseline justify-between gap-6 py-3.5 text-left text-sm transition-colors duration-150 md:text-[15px]"
+              >
+                <span className="font-serif leading-[1.5] text-[#DDD5C6] transition-colors duration-150 group-hover:text-[#D4B06A]">
+                  {item.title}
+                </span>
+                <span className="shrink-0 font-mono text-xs text-[#938D82] tabular-nums group-hover:text-[#D4B06A]">
+                  стр. {item.page}
+                </span>
+              </button>
             </li>
           ))}
         </ul>

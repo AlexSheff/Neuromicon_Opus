@@ -4,12 +4,20 @@ import { DownloadSection } from './components/DownloadSection';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
+import { PdfReaderModal } from './components/PdfReaderModal';
 import { ReaderThesisSection } from './components/ReaderThesisSection';
 import { TocPrintModal } from './components/TocPrintModal';
 import { TocSection } from './components/TocSection';
 
 export default function App() {
   const [printModalOpen, setPrintModalOpen] = useState(false);
+  const [readerOpen, setReaderOpen] = useState(false);
+  const [readerPage, setReaderPage] = useState(1);
+
+  const openReaderAtPage = (page = 1) => {
+    setReaderPage(page);
+    setReaderOpen(true);
+  };
 
   return (
     <div className="min-h-screen bg-[#18181A] text-[#ECE7DD]">
@@ -23,16 +31,27 @@ export default function App() {
       <Header />
 
       <main id="main-content">
-        <HeroSection />
+        <HeroSection onOpenReader={() => openReaderAtPage(1)} />
         <ReaderThesisSection />
-        <TocSection onOpenPrintModal={() => setPrintModalOpen(true)} />
-        <DownloadSection onOpenPrintModal={() => setPrintModalOpen(true)} />
+        <TocSection
+          onOpenPrintModal={() => setPrintModalOpen(true)}
+          onOpenChapter={(page) => openReaderAtPage(page)}
+        />
+        <DownloadSection
+          onOpenPrintModal={() => setPrintModalOpen(true)}
+          onOpenReader={() => openReaderAtPage(1)}
+        />
         <DonationSection />
       </main>
 
       <Footer />
 
       <TocPrintModal open={printModalOpen} onClose={() => setPrintModalOpen(false)} />
+      <PdfReaderModal
+        open={readerOpen}
+        initialPage={readerPage}
+        onClose={() => setReaderOpen(false)}
+      />
     </div>
   );
 }

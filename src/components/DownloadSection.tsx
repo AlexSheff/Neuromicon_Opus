@@ -1,8 +1,9 @@
-import { Download, Printer } from 'lucide-react';
+import { BookOpen, Download, Printer } from 'lucide-react';
 import { BOOK_CONFIG } from '../config';
 
 interface DownloadSectionProps {
   onOpenPrintModal: () => void;
+  onOpenReader: () => void;
 }
 
 const READING_TIPS = [
@@ -20,7 +21,7 @@ const READING_TIPS = [
   },
 ];
 
-export function DownloadSection({ onOpenPrintModal }: DownloadSectionProps) {
+export function DownloadSection({ onOpenPrintModal, onOpenReader }: DownloadSectionProps) {
   return (
     <section
       id="download"
@@ -34,8 +35,8 @@ export function DownloadSection({ onOpenPrintModal }: DownloadSectionProps) {
               Полная рукопись в одном файле PDF
             </h2>
             <p className="mt-3 text-sm leading-[1.7] text-[#B5AEA2] sm:text-base">
-              Без регистрации, почты и подписок. Все пять частей, Приложение, примечания о
-              доказательной базе и список источников.
+              Без регистрации, почты и подписок. Можно читать прямо на сайте или скачать файл
+              на устройство.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
@@ -47,6 +48,15 @@ export function DownloadSection({ onOpenPrintModal }: DownloadSectionProps) {
                 <Download className="h-4 w-4" aria-hidden="true" />
                 <span>Скачать PDF</span>
               </a>
+
+              <button
+                type="button"
+                onClick={onOpenReader}
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-lg border border-[#38383F] bg-[#1F1F23] px-5 py-3 text-sm font-medium text-[#ECE7DD] whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-[#D4B06A]/70 hover:text-[#D4B06A]"
+              >
+                <BookOpen className="h-4 w-4" aria-hidden="true" />
+                <span>Читать на сайте</span>
+              </button>
 
               <button
                 type="button"

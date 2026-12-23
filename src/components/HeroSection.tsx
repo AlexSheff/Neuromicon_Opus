@@ -2,7 +2,11 @@ import { useState } from 'react';
 import { BookOpen, Download } from 'lucide-react';
 import { BOOK_CONFIG } from '../config';
 
-export function HeroSection() {
+interface HeroSectionProps {
+  onOpenReader: () => void;
+}
+
+export function HeroSection({ onOpenReader }: HeroSectionProps) {
   const [coverFailed, setCoverFailed] = useState(false);
 
   return (
@@ -39,13 +43,14 @@ export function HeroSection() {
               <span>Скачать PDF бесплатно</span>
             </a>
 
-            <a
-              href="#contents"
+            <button
+              type="button"
+              onClick={onOpenReader}
               className="inline-flex min-h-[48px] items-center gap-2 rounded-lg border border-[#34343A] bg-[#1F1F23] px-5 py-3 text-sm font-medium text-[#ECE7DD] whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-[#D4B06A]/70 hover:text-[#D4B06A]"
             >
               <BookOpen className="h-4 w-4" aria-hidden="true" />
-              <span>Содержание</span>
-            </a>
+              <span>Читать на сайте</span>
+            </button>
           </div>
 
           <p className="mt-5 text-xs text-[#938D82] tabular-nums">
@@ -54,6 +59,13 @@ export function HeroSection() {
             <span>{BOOK_CONFIG.pdfSizeLabel}</span>
             <span aria-hidden="true" className="mx-2">·</span>
             <span>{BOOK_CONFIG.pdfPagesCount} стр.</span>
+            <span aria-hidden="true" className="mx-2">·</span>
+            <a
+              href="#contents"
+              className="underline decoration-[#3E3E45] underline-offset-4 transition-colors duration-150 hover:text-[#ECE7DD] hover:decoration-[#D4B06A]"
+            >
+              Содержание
+            </a>
             <span aria-hidden="true" className="mx-2">·</span>
             <a
               href="#support"
