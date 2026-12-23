@@ -33,7 +33,7 @@ export const BOOK_CONFIG = {
    * To place the file at `/assets/Neuromicon_Opus_RU.pdf`, copy it to
    * `public/assets/Neuromicon_Opus_RU.pdf` and change `pdfPath` below.
    */
-  pdfPath: './assets/aistudio/Neuromicon_Opus_RU_4ade8512.pdf',
+  pdfPath: './assets/Neuromicon_Opus_RU.pdf',
   pdfDownloadName: 'Neuromicon_Opus_RU.pdf',
   pdfSizeLabel: '5,1 МБ',
   pdfPagesCount: 135,
