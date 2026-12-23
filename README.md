@@ -1,11 +1,17 @@
-<div align="center">
+# NEUROMICON OPUS
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Одностраничный сайт-лендинг для бесплатной книги **«NEUROMICON OPUS. Искусство понимать себя и менять свою жизнь»** (`Neuromicon_Opus_RU.pdf`, рабочая рукопись, русская редакция, версия 2.2).
 
-  <h1>Built with AI Studio</h2>
+## Сайт
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- GitHub Pages: `https://<username>.github.io/<repo>/`
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## О книге
 
-</div>
+- Пять частей (главы 1–21), «Вместо заключения», Приложение, примечания о доказательной базе и список источников.
+- Распространяется бесплатно; добровольная поддержка автора через [PayPal](https://paypal.me/GoodProject) не влияет на доступ.
+- Книга описывает способ думать и не заменяет врача или психотерапевта.
+
+## О репозитории
+
+Статический сайт без бэкенда, баз данных, трекеров, аналитики и внешних CDN. Подготовлен к публикации на GitHub Pages / Cloudflare Pages.
