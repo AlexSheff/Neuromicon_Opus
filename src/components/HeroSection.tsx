@@ -154,11 +154,13 @@ export function HeroSection({
               </div>
             ) : (
               <img
+                key={edition.coverImagePath}
                 src={edition.coverImagePath}
                 alt={t.hero.coverAlt}
-                referrerPolicy="no-referrer"
+                width={775}
+                height={1165}
                 onError={() => setCoverFailed(true)}
-                className="block aspect-[465/699] w-full object-cover"
+                className="block aspect-[775/1165] w-full object-cover"
               />
             )}
           </div>
