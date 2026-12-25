@@ -54,6 +54,11 @@ export const BOOK_CONFIG = {
     },
   } satisfies Record<Locale, BookEditionConfig>,
 
+  author: {
+    name: 'Neuromicon',
+    email: 'neuromicon@gmail.com',
+  },
+
   /**
    * Optional link to the public repository / source files.
    * Leave empty ('') to hide the link from the footer.

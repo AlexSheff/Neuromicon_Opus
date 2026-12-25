@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
-import { Check, Copy, ExternalLink } from 'lucide-react';
-import { DONATION_CONFIG, type DonationMethod, type Locale } from '../config';
+import { Check, Copy, ExternalLink, Mail } from 'lucide-react';
+import { BOOK_CONFIG, DONATION_CONFIG, type DonationMethod, type Locale } from '../config';
 import type { Translations } from '../i18n/types';
 
 type Currency = 'USD' | 'EUR' | 'RUB';
@@ -267,6 +267,17 @@ export function DonationSection({ locale, t }: DonationSectionProps) {
             })}
           </div>
         </div>
+
+        <p className="mt-7 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-sm text-[#9E978B]">
+          <span>{t.donation.contactPrompt}</span>
+          <a
+            href={`mailto:${BOOK_CONFIG.author.email}?subject=${encodeURIComponent(BOOK_CONFIG.title)}`}
+            className="inline-flex items-center gap-1.5 text-[#D4B06A] underline decoration-[#D4B06A]/40 underline-offset-4 transition-colors duration-150 hover:text-[#DFC080] hover:decoration-[#DFC080]"
+          >
+            <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>{t.donation.contactCta}</span>
+          </a>
+        </p>
       </div>
     </section>
   );

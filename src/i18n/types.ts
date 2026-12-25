@@ -129,9 +129,12 @@ export interface Translations {
     rubNote: string;
     copy: string;
     copied: string;
+    contactPrompt: string;
+    contactCta: string;
   };
   footer: {
     disclaimer: string;
+    contactAuthor: string;
     repositoryLabel: string;
     backToTop: string;
   };

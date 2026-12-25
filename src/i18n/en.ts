@@ -239,10 +239,13 @@ export const en: Translations = {
       'PayPal does not process direct RUB transfers — you can choose your preferred currency on the PayPal page.',
     copy: 'Copy',
     copied: 'Copied',
+    contactPrompt: 'Questions or feedback?',
+    contactCta: 'Write to Neuromicon',
   },
   footer: {
     disclaimer:
       'This book describes a way of thinking; it is no substitute for a doctor or a psychotherapist. If things are so hard that you struggle to sleep, work or be around people, please see a specialist.',
+    contactAuthor: 'Write to Neuromicon',
     repositoryLabel: 'Source on GitHub',
     backToTop: 'Back to top',
   },
