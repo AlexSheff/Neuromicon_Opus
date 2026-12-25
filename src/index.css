@@ -54,8 +54,27 @@
   .print-surface {
     background: #ffffff !important;
     color: #18181a !important;
-    border-color: #d6d3cd !important;
+    border-color: transparent !important;
     box-shadow: none !important;
+    max-height: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    overflow: visible !important;
+  }
+
+  .print-surface > div {
+    overflow: visible !important;
+  }
+
+  body[data-print-toc-open='true'] .page-chrome {
+    display: none !important;
+  }
+
+  body[data-print-toc-open='true'] .print-modal-overlay {
+    position: static !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    display: block !important;
   }
 
   a {

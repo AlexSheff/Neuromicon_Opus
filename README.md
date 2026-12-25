@@ -1,6 +1,6 @@
 # NEUROMICON OPUS
 
-Single-page site for the free book **“NEUROMICON OPUS. The Art of Understanding Yourself and Changing Your Life”** (working manuscript, version 2.4). Available in English (default, `Neuromicon_Opus_EN.pdf` — to be added) and Russian (`Neuromicon_Opus_RU.pdf`) with an **EN | RU** switch.
+Single-page site for the free book **“NEUROMICON OPUS. The Art of Understanding Yourself and Changing Your Life”** (working manuscript, version 2.4). Available in English (default, `Neuromicon_OPUS_EN.pdf`) and Russian (`Neuromicon_Opus_RU.pdf`) with an **EN | RU** switch.
 
 ## Links
 

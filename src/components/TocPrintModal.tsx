@@ -22,8 +22,15 @@ export function TocPrintModal({ open, locale, t, onClose }: TocPrintModalProps) 
         onClose();
       }
     };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.body.dataset.printTocOpen = 'true';
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      delete document.body.dataset.printTocOpen;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [open, onClose]);
 
   useEffect(() => {
@@ -59,7 +66,7 @@ export function TocPrintModal({ open, locale, t, onClose }: TocPrintModalProps) 
       role="dialog"
       aria-modal="true"
       aria-labelledby="toc-print-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 sm:p-6"
+      className="print-modal-overlay fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 sm:p-6"
       onClick={(event) => {
         if (event.target === event.currentTarget) {
           onClose();

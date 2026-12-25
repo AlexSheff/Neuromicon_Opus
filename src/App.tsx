@@ -50,6 +50,10 @@ export default function App() {
 
     fetch(edition.pdfPath, { method: 'HEAD', signal: controller.signal })
       .then((res) => {
+        if (res.status === 405) {
+          setPdfAvailable(null);
+          return;
+        }
         const contentType = (res.headers.get('content-type') || '').toLowerCase();
         // SPA hosts/404 fallbacks often return HTTP 200 with text/html instead of a PDF
         const isRealFile = res.ok && !contentType.includes('text/html');
@@ -78,49 +82,51 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#18181A] text-[#ECE7DD]">
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[#D4B06A] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#18181A]"
-      >
-        {t.skipToContent}
-      </a>
+      <div className="page-chrome">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[#D4B06A] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#18181A]"
+        >
+          {t.skipToContent}
+        </a>
 
-      <Header
-        locale={locale}
-        onLocaleChange={handleLocaleChange}
-        t={t}
-        edition={edition}
-        pdfAvailable={pdfAvailable}
-      />
-
-      <main id="main-content">
-        <HeroSection
+        <Header
           locale={locale}
+          onLocaleChange={handleLocaleChange}
           t={t}
           edition={edition}
           pdfAvailable={pdfAvailable}
-          onOpenReader={() => openReaderAtPage(1)}
-          onSwitchLocale={handleLocaleChange}
         />
-        <ReaderThesisSection t={t} />
-        <TocSection
-          t={t}
-          onOpenPrintModal={() => setPrintModalOpen(true)}
-          onOpenChapter={(page) => openReaderAtPage(page)}
-        />
-        <DownloadSection
-          locale={locale}
-          t={t}
-          edition={edition}
-          pdfAvailable={pdfAvailable}
-          onOpenPrintModal={() => setPrintModalOpen(true)}
-          onOpenReader={() => openReaderAtPage(1)}
-          onSwitchLocale={handleLocaleChange}
-        />
-        <DonationSection locale={locale} t={t} />
-      </main>
 
-      <Footer t={t} edition={edition} />
+        <main id="main-content">
+          <HeroSection
+            locale={locale}
+            t={t}
+            edition={edition}
+            pdfAvailable={pdfAvailable}
+            onOpenReader={() => openReaderAtPage(1)}
+            onSwitchLocale={handleLocaleChange}
+          />
+          <ReaderThesisSection t={t} />
+          <TocSection
+            t={t}
+            onOpenPrintModal={() => setPrintModalOpen(true)}
+            onOpenChapter={(page) => openReaderAtPage(page)}
+          />
+          <DownloadSection
+            locale={locale}
+            t={t}
+            edition={edition}
+            pdfAvailable={pdfAvailable}
+            onOpenPrintModal={() => setPrintModalOpen(true)}
+            onOpenReader={() => openReaderAtPage(1)}
+            onSwitchLocale={handleLocaleChange}
+          />
+          <DonationSection locale={locale} t={t} />
+        </main>
+
+        <Footer t={t} edition={edition} />
+      </div>
 
       <TocPrintModal
         open={printModalOpen}

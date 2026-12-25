@@ -14,6 +14,14 @@ interface PdfReaderModalProps {
   onSwitchLocale: (locale: Locale) => void;
 }
 
+function clampPage(target: number, maxPages?: number): number {
+  const safeTarget = Number.isFinite(target) ? Math.floor(target) : 1;
+  if (maxPages) {
+    return Math.max(1, Math.min(maxPages, safeTarget));
+  }
+  return Math.max(1, safeTarget);
+}
+
 export function PdfReaderModal({
   open,
   initialPage,
@@ -25,24 +33,18 @@ export function PdfReaderModal({
   onSwitchLocale,
 }: PdfReaderModalProps) {
   const maxPages = edition.pdfPagesCount;
-  const clampPage = (target: number) => {
-    const safeTarget = Number.isFinite(target) ? Math.floor(target) : 1;
-    if (maxPages) {
-      return Math.max(1, Math.min(maxPages, safeTarget));
-    }
-    return Math.max(1, safeTarget);
-  };
 
-  const [page, setPage] = useState<number>(() => clampPage(initialPage || 1));
-  const [pageInput, setPageInput] = useState<string>(() => String(clampPage(initialPage || 1)));
+  const [page, setPage] = useState<number>(() => clampPage(initialPage || 1, maxPages));
+  const [pageInput, setPageInput] = useState<string>(() =>
+    String(clampPage(initialPage || 1, maxPages))
+  );
 
   useEffect(() => {
     if (open) {
-      const clamped = clampPage(initialPage || 1);
+      const clamped = clampPage(initialPage || 1, maxPages);
       setPage(clamped);
       setPageInput(String(clamped));
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, initialPage, maxPages, locale]);
 
   useEffect(() => {
@@ -68,7 +70,7 @@ export function PdfReaderModal({
   const pdfUrlWithPage = `${edition.pdfPath}#page=${page}&view=FitH`;
 
   const applyPage = (target: number) => {
-    const clamped = clampPage(target);
+    const clamped = clampPage(target, maxPages);
     setPage(clamped);
     setPageInput(String(clamped));
   };

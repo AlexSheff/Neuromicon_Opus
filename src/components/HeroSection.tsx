@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { BookOpen, Download, Languages } from 'lucide-react';
 import { BOOK_CONFIG, type BookEditionConfig, type Locale } from '../config';
 import type { Translations } from '../i18n/types';
@@ -21,6 +21,10 @@ export function HeroSection({
   onSwitchLocale,
 }: HeroSectionProps) {
   const [coverFailed, setCoverFailed] = useState(false);
+
+  useEffect(() => {
+    setCoverFailed(false);
+  }, [edition.coverImagePath]);
   const otherLocale: Locale = locale === 'en' ? 'ru' : 'en';
   const isPending = pdfAvailable === false;
 

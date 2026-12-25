@@ -28,42 +28,42 @@ export const en: Translations = {
     contentsLink: 'Contents',
     supportLink: 'Support project',
     pagesShort: 'pages',
-    coverAlt: 'Cover of NEUROMICON OPUS. The Art of Understanding Yourself and Changing Your Life',
-    filePendingNotice: 'English PDF (Neuromicon_Opus_EN.pdf) will be added soon.',
+    coverAlt: 'Cover of NEUROMICON OPUS. The Art of Understanding Yourself and Shaping Your Life',
+    filePendingNotice: 'English PDF (Neuromicon_OPUS_EN.pdf) is not available right now.',
     switchToAvailableEdition: 'Read Russian edition (RU)',
   },
   reader: {
     kicker: 'To the reader',
-    heading: 'Problems keep returning when we solve the wrong task',
+    heading: 'Problems keep returning when we solve the wrong problem',
     intro:
-      'There are no universal recipes here. Every claim is meant to be treated as a hypothesis: test it against your own life and keep only what holds up.',
+      'You will find no universal recipes here. Treat every claim in this book as a hypothesis: test it against your own life and keep only what survives.',
     stepPrefix: 'Step',
     steps: [
       {
         step: '1',
         title: 'Image',
-        text: 'A familiar picture that is easy to see at a glance: a tightrope walker, a river, a mountain. It helps grasp the idea quickly.',
+        text: 'Something you can picture: a tightrope walker, a river, a mountain. It helps grasp an idea quickly.',
       },
       {
         step: '2',
-        title: 'Mechanism',
-        text: 'How it actually works and what it says about the problem. An image without a mechanism remains decoration.',
+        title: 'Mechanics',
+        text: 'How that image actually works and what it says about the problem. An image without mechanics is decoration.',
       },
       {
         step: '3',
         title: 'Action',
-        text: 'The smallest step to test the idea in practice. A mechanism without action remains a lecture.',
+        text: 'The smallest step that turns understanding into something you do. Mechanics without action is a lecture.',
       },
     ],
-    tryHeading: '“Try applying it” block',
+    tryHeading: '“Try It Out” section',
     tryText:
-      'At the end of each chapter there is a short practice: a 5–10 minute action, an optional follow-up for later, and a concrete sign of progress — never “I did it,” always a found fact, a sharper wording, or a changed decision.',
-    metaphorHeading: 'Four questions to test a metaphor',
+      'Each chapter ends with a short practice: a five-to-ten-minute action, an optional longer follow-up for later, and a sign that something really changed — never “I did it,” always a fact discovered, a statement corrected, or a decision changed.',
+    metaphorHeading: 'Four questions to test an image',
     metaphorQuestions: [
-      'What exactly is carried over from the familiar situation to the new one?',
-      'Which concrete mechanism does this image clarify?',
-      'Where does the similarity end?',
-      'Can the conclusion be checked without relying on the image?',
+      'What exactly is being carried over?',
+      'Which mechanism does it clarify?',
+      'Where does the resemblance end?',
+      'Can the conclusion be tested without the image?',
     ],
   },
   toc: {
@@ -74,7 +74,7 @@ export const en: Translations = {
     printCopy: 'Print / copy',
     chapterPrefix: 'Chapter',
     pageShort: 'p.',
-    contentsHeadingPlain: 'TABLE OF CONTENTS',
+    contentsHeadingPlain: 'CONTENTS',
     editionLinePlain: `Working manuscript · English edition · Version ${versionNumber} · Parts I–V (Chapters 1–21) and Appendix`,
     parts: [
       {
@@ -82,31 +82,33 @@ export const en: Translations = {
         roman: 'I',
         label: 'Part I',
         title: 'Understanding Yourself and Your Life',
-        epigraph: 'Before changing circumstances, you need to understand what is actually happening.',
+        epigraph: 'Before changing your circumstances, you need to understand what is really going on.',
         rangeLabel: 'Chapters 1–4',
+        startPage: 6,
         chapters: [
-          { number: 1, title: 'You Are More Than Your Idea of Yourself' },
-          { number: 2, title: 'Why Do Problems Return?' },
-          { number: 3, title: 'How We Deceive Ourselves' },
-          { number: 4, title: 'Between Where You Are and Where You Want to Go' },
+          { number: 1, title: 'You Are More Than Your Idea of Yourself', page: 7 },
+          { number: 2, title: 'Why Do Problems Keep Coming Back?', page: 13 },
+          { number: 3, title: 'How We Deceive Ourselves', page: 18 },
+          { number: 4, title: 'Between Where You Are and Where You Want to Be', page: 24 },
         ],
       },
       {
         id: 'part-2',
         roman: 'II',
         label: 'Part II',
-        title: 'Seven Areas Where We Build Our Lives',
+        title: 'Seven Areas in Which We Build Our Lives',
         epigraph:
-          'Understanding yourself takes on practical meaning when it helps handle real-life tasks.',
+          'Self-understanding acquires practical meaning when it helps us cope with the real tasks of life.',
         rangeLabel: 'Chapters 5–11',
+        startPage: 34,
         chapters: [
-          { number: 5, title: 'Self-Confidence: Stopping Being Your Own Opponent' },
-          { number: 6, title: 'Work and Life: Stopping Being Torn Between Obligations' },
-          { number: 7, title: 'Career: How Not to Stay in a Profession That No Longer Fits You' },
-          { number: 8, title: 'Business and Leadership: Seeing the System, Not Just the Tasks' },
-          { number: 9, title: 'Relationships: Understanding Another Without Losing Yourself' },
-          { number: 10, title: 'Meaning and Personal Growth: Understanding What You Live For' },
-          { number: 11, title: 'Stress and Resilience: When Resources Are No Longer Enough' },
+          { number: 5, title: 'Self-Confidence: No Longer Your Own Opponent', page: 35 },
+          { number: 6, title: 'Work and Life: No Longer Torn Between Obligations', page: 39 },
+          { number: 7, title: 'Career: How Not to Stay in a Profession That No Longer Fits You', page: 44 },
+          { number: 8, title: 'Business and Leadership: Seeing the System, Not Just the Tasks', page: 48 },
+          { number: 9, title: 'Relationships: Understanding the Other Person Without Losing Yourself', page: 53 },
+          { number: 10, title: 'Meaning and Personal Growth: Understanding What You Live For', page: 58 },
+          { number: 11, title: 'Stress and Resilience: When Your Resources Run Short', page: 63 },
         ],
       },
       {
@@ -115,14 +117,15 @@ export const en: Translations = {
         label: 'Part III',
         title: 'The Art of Seeing What Others Miss',
         epigraph:
-          'New solutions often appear not because there is more information, but because it is seen differently.',
+          'New solutions often appear not because there is more information but because it is seen differently.',
         rangeLabel: 'Chapters 12–16',
+        startPage: 68,
         chapters: [
-          { number: 12, title: 'Information Around Us: Learning to Ask the Right Questions' },
-          { number: 13, title: 'Patterns: Why Coincidences Are Not Always Random' },
-          { number: 14, title: 'Unexpected Connections: What One Area of Life Can Teach Another' },
-          { number: 15, title: 'Beyond the Obvious: How to See the Whole Picture' },
-          { number: 16, title: 'Possibilities Are Born From Understanding' },
+          { number: 12, title: 'Information All Around Us: Learn to Ask the Right Questions', page: 69 },
+          { number: 13, title: 'Patterns: Why Coincidences Are Not Always Coincidental', page: 74 },
+          { number: 14, title: 'Unexpected Connections: What One Area of Life Can Teach Another', page: 78 },
+          { number: 15, title: 'Beyond the Obvious: How to See the Whole Picture', page: 82 },
+          { number: 16, title: 'Understanding Gives Rise to Opportunities', page: 85 },
         ],
       },
       {
@@ -131,12 +134,13 @@ export const en: Translations = {
         label: 'Part IV',
         title: 'From Idea to Real Change',
         epigraph:
-          'Understanding alone does not change a life. Change happens when understanding turns into action.',
+          'Understanding by itself does not change a life. Change happens when understanding turns into action.',
         rangeLabel: 'Chapters 17–19',
+        startPage: 91,
         chapters: [
-          { number: 17, title: 'A Plan That Accounts for Reality' },
-          { number: 18, title: 'Small Changes That Actually Work' },
-          { number: 19, title: 'How to Know You Are Moving in the Right Direction' },
+          { number: 17, title: 'A Plan That Takes Reality into Account', page: 92 },
+          { number: 18, title: 'Small Changes That Really Work', page: 95 },
+          { number: 19, title: 'How to Tell Whether You Are Heading in the Right Direction', page: 100 },
         ],
       },
       {
@@ -145,22 +149,24 @@ export const en: Translations = {
         label: 'Part V',
         title: 'Beyond Individual Capabilities',
         epigraph:
-          'Human thinking does not grow in isolation. New tools and other people expand what each of us can do.',
+          'Human thinking does not develop in isolation. New tools and other people extend the capabilities of each of us.',
         rangeLabel: 'Chapters 20–21',
+        startPage: 105,
         chapters: [
-          { number: 20, title: 'Artificial Intelligence: A New Tool for Human Thinking' },
-          { number: 21, title: 'Collective Intelligence: When the Capabilities of Many Become Available to Each' },
+          { number: 20, title: 'Artificial Intelligence: A New Tool for Human Thinking', page: 106 },
+          { number: 21, title: 'Collective Intelligence: When the Capabilities of Many Become the Capabilities of Each', page: 111 },
         ],
       },
     ],
     backMatter: [
-      { id: 'conclusion', title: 'Instead of a Conclusion' },
+      { id: 'conclusion', title: 'In Place of a Conclusion', page: 116 },
       {
         id: 'appendix',
-        title: 'Appendix. An Editorial Portrait of the Thinking Behind Neuromicon Opus',
+        title: 'Appendix. An Editorial Portrait of the Thinking Behind Neuromicon OPUS',
+        page: 118,
       },
-      { id: 'evidence', title: 'Notes on the Evidence Base' },
-      { id: 'sources', title: 'Sources and Recommended Reading' },
+      { id: 'evidence', title: 'Notes on the Evidence', page: 123 },
+      { id: 'sources', title: 'Sources and Recommended Reading', page: 126 },
     ],
   },
   printModal: {
@@ -178,9 +184,9 @@ export const en: Translations = {
     readCta: 'Read on site',
     printTocCta: 'Printable contents',
     pagesShort: 'pages',
-    pendingTitle: 'The English PDF is coming soon',
+    pendingTitle: 'The English PDF is unavailable',
     pendingText:
-      'Once Neuromicon_Opus_EN.pdf is added alongside the Russian edition, direct download and online reading will work right here. You can already read or download the Russian edition.',
+      'Neuromicon_OPUS_EN.pdf could not be loaded right now. You can switch to the Russian edition to read or download the book.',
     switchEditionCta: 'Open Russian edition (RU)',
     tips: [
       {
@@ -189,7 +195,7 @@ export const en: Translations = {
       },
       {
         title: 'For tablets and desktops',
-        text: 'Bookmark the “Try applying it” blocks and return to the diagnostic table from Chapter 4 as you go.',
+        text: 'Bookmark the “Try It Out” sections and return to the diagnostic table from Chapter 4 as you go.',
       },
       {
         title: 'For notes',
@@ -211,9 +217,9 @@ export const en: Translations = {
     openPdf: 'Open PDF',
     downloadSizePrefix: 'Download',
     mobileHint: 'If the PDF does not scroll inside this frame, use the open-in-tab or Download button.',
-    missingTitle: 'Neuromicon_Opus_EN.pdf has not been added yet',
+    missingTitle: 'Neuromicon_OPUS_EN.pdf could not be loaded',
     missingText:
-      'The English manuscript file is not in this folder yet. You can switch to the Russian edition to read or download the book right now.',
+      'The English manuscript file was not found in the assets folder. You can switch to the Russian edition to read or download the book right now.',
     switchToOtherCta: 'Open Russian PDF',
     ariaLabelPrefix: 'Reading',
   },
@@ -236,7 +242,7 @@ export const en: Translations = {
   },
   footer: {
     disclaimer:
-      'This book describes a way of thinking and does not replace a doctor or psychotherapist. If you are struggling to sleep, work, or be around other people, please reach out to a specialist.',
+      'This book describes a way of thinking; it is no substitute for a doctor or a psychotherapist. If things are so hard that you struggle to sleep, work or be around people, please see a specialist.',
     repositoryLabel: 'Source on GitHub',
     backToTop: 'Back to top',
   },

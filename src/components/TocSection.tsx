@@ -136,7 +136,7 @@ export function TocSection({ t, onOpenPrintModal, onOpenChapter }: TocSectionPro
                           className="group flex w-full items-baseline justify-between gap-6 rounded-md px-2 py-2.5 text-left text-sm transition-colors duration-150 hover:bg-[#222226]/70 md:text-[15px]"
                         >
                           <span className="flex min-w-0 gap-3">
-                            <span className="w-[4.5rem] shrink-0 font-mono text-xs leading-[1.7] text-[#938D82] tabular-nums">
+                            <span className="w-[5.25rem] shrink-0 font-mono text-xs leading-[1.7] text-[#938D82] tabular-nums whitespace-nowrap">
                               {t.toc.chapterPrefix} {chapter.number}
                             </span>
                             <span className="leading-[1.55] text-[#ECE7DD] transition-colors duration-150 group-hover:text-[#D4B06A]">

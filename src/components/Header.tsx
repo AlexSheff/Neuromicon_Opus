@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Download, Menu, X } from 'lucide-react';
 import { BOOK_CONFIG, type BookEditionConfig, type Locale } from '../config';
 import type { Translations } from '../i18n/types';
@@ -27,6 +27,17 @@ export function Header({ locale, onLocaleChange, t, edition, pdfAvailable }: Hea
   ];
 
   const isDownloadReady = pdfAvailable !== false;
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [menuOpen]);
 
   return (
     <header className="no-print sticky top-0 z-40 border-b border-[#2A2A2E] bg-[#18181A]/95 backdrop-blur-md">
@@ -131,6 +142,17 @@ export function Header({ locale, onLocaleChange, t, edition, pdfAvailable }: Hea
                 {link.label}
               </a>
             ))}
+            {isDownloadReady && (
+              <a
+                href={edition.pdfPath}
+                download={edition.pdfDownloadName}
+                onClick={() => setMenuOpen(false)}
+                className="mt-2 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#D4B06A] px-4 py-2 text-sm font-semibold text-[#18181A] transition-colors duration-150 hover:bg-[#DFC080] sm:hidden"
+              >
+                <Download className="h-4 w-4" aria-hidden="true" />
+                <span>{t.nav.downloadPdf}</span>
+              </a>
+            )}
           </div>
         </nav>
       )}

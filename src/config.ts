@@ -39,10 +39,11 @@ export const BOOK_CONFIG = {
 
   editions: {
     en: {
-      pdfPath: './assets/Neuromicon_Opus_EN.pdf',
-      pdfDownloadName: 'Neuromicon_Opus_EN.pdf',
-      // Fill in exact size and page count after placing public/assets/Neuromicon_Opus_EN.pdf
-      coverImagePath: './assets/neuromicon-opus-cover.jpg',
+      pdfPath: './assets/Neuromicon_OPUS_EN.pdf',
+      pdfDownloadName: 'Neuromicon_OPUS_EN.pdf',
+      pdfSizeLabel: '5.7 MB',
+      pdfPagesCount: 126,
+      coverImagePath: './assets/neuromicon-opus-cover-en.jpg',
     },
     ru: {
       pdfPath: './assets/Neuromicon_Opus_RU.pdf',
