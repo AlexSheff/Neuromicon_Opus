@@ -1,0 +1,88 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 4.1: Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidStatsId(id) {
+      return id is string && id == 'public';
+    }
+
+    function isNonNegativeInt(val) {
+      return val is int && val >= 0;
+    }
+
+    // Pillar 2: Standalone validation blueprint for SiteStats
+    function isValidSiteStats(data) {
+      return data.keys().hasAll(['visits', 'downloadsEn', 'downloadsRu', 'updatedAt'])
+        && data.keys().hasOnly(['visits', 'downloadsEn', 'downloadsRu', 'updatedAt'])
+        && isNonNegativeInt(data.visits)
+        && isNonNegativeInt(data.downloadsEn)
+        && isNonNegativeInt(data.downloadsRu)
+        && data.updatedAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    // Strict +1 action predicates (prevent resets, jumps, or shadow writes)
+    function isInitialStatsCreate(data) {
+      return data.visits in [0, 1]
+        && data.downloadsEn in [0, 1]
+        && data.downloadsRu in [0, 1]
+        && (data.visits + data.downloadsEn + data.downloadsRu) == 1;
+    }
+
+    function isVisitIncrement() {
+      return incoming().diff(existing()).affectedKeys().hasOnly(['visits', 'updatedAt'])
+        && incoming().visits == existing().visits + 1
+        && incoming().downloadsEn == existing().downloadsEn
+        && incoming().downloadsRu == existing().downloadsRu;
+    }
+
+    function isEnDownloadIncrement() {
+      return incoming().diff(existing()).affectedKeys().hasOnly(['downloadsEn', 'updatedAt'])
+        && incoming().downloadsEn == existing().downloadsEn + 1
+        && incoming().visits == existing().visits
+        && incoming().downloadsRu == existing().downloadsRu;
+    }
+
+    function isRuDownloadIncrement() {
+      return incoming().diff(existing()).affectedKeys().hasOnly(['downloadsRu', 'updatedAt'])
+        && incoming().downloadsRu == existing().downloadsRu + 1
+        && incoming().visits == existing().visits
+        && incoming().downloadsEn == existing().downloadsEn;
+    }
+
+    match /stats/{statsId} {
+      // Single-document public read only; never allow collection listing
+      allow get: if isValidStatsId(statsId);
+      allow list: if false;
+
+      // Initial bootstrap only with exactly one counter set to 1 and server timestamp
+      allow create: if isValidStatsId(statsId)
+        && isValidSiteStats(incoming())
+        && isInitialStatsCreate(incoming());
+
+      // Action-based atomic +1 increments only; no arbitrary edits or resets
+      allow update: if isValidStatsId(statsId)
+        && isValidSiteStats(incoming())
+        && (
+          isVisitIncrement()
+          || isEnDownloadIncrement()
+          || isRuDownloadIncrement()
+        );
+
+      allow delete: if false;
+    }
+  }
+}

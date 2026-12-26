@@ -10,6 +10,7 @@ interface DownloadSectionProps {
   onOpenPrintModal: () => void;
   onOpenReader: () => void;
   onSwitchLocale: (locale: Locale) => void;
+  onDownload: (locale: Locale) => void;
 }
 
 export function DownloadSection({
@@ -20,6 +21,7 @@ export function DownloadSection({
   onOpenPrintModal,
   onOpenReader,
   onSwitchLocale,
+  onDownload,
 }: DownloadSectionProps) {
   const otherLocale: Locale = locale === 'en' ? 'ru' : 'en';
   const isPending = pdfAvailable === false;
@@ -55,6 +57,7 @@ export function DownloadSection({
                   <a
                     href={edition.pdfPath}
                     download={edition.pdfDownloadName}
+                    onClick={() => onDownload(locale)}
                     className="inline-flex min-h-[48px] items-center gap-2.5 rounded-lg bg-[#D4B06A] px-6 py-3 text-sm font-semibold text-[#18181A] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#DFC080]"
                   >
                     <Download className="h-4 w-4" aria-hidden="true" />

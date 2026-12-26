@@ -1,15 +1,17 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { DonationSection } from './components/DonationSection';
 import { DownloadSection } from './components/DownloadSection';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { PdfReaderModal } from './components/PdfReaderModal';
+import { PublicStatsSection } from './components/PublicStatsSection';
 import { ReaderThesisSection } from './components/ReaderThesisSection';
 import { TocPrintModal } from './components/TocPrintModal';
 import { TocSection } from './components/TocSection';
 import { BOOK_CONFIG, type Locale } from './config';
 import { DEFAULT_LOCALE, TRANSLATIONS } from './i18n';
+import { loadAndRecordVisit, recordPdfDownload, type PublicStats } from './lib/stats';
 
 const LOCALE_STORAGE_KEY = 'neuromicon_locale';
 
@@ -30,6 +32,8 @@ export default function App() {
   const [readerOpen, setReaderOpen] = useState(false);
   const [readerPage, setReaderPage] = useState(1);
   const [pdfAvailable, setPdfAvailable] = useState<boolean | null>(null);
+  const [stats, setStats] = useState<PublicStats | null>(null);
+  const [statsStatus, setStatsStatus] = useState<'loading' | 'ready' | 'error'>('loading');
 
   const t = TRANSLATIONS[locale];
   const edition = BOOK_CONFIG.editions[locale];
@@ -43,6 +47,22 @@ export default function App() {
     document.documentElement.lang = locale;
     document.title = t.pageTitle;
   }, [locale, t.pageTitle]);
+
+  useEffect(() => {
+    let cancelled = false;
+    loadAndRecordVisit().then((loaded) => {
+      if (cancelled) return;
+      if (loaded) {
+        setStats(loaded);
+        setStatsStatus('ready');
+      } else {
+        setStatsStatus('error');
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -66,6 +86,18 @@ export default function App() {
 
     return () => controller.abort();
   }, [edition.pdfPath]);
+
+  const handleDownload = useCallback((downloadLocale: Locale) => {
+    void recordPdfDownload(downloadLocale).then((updated) => {
+      if (!updated) return;
+      setStats((prev) => {
+        if (!prev) return prev;
+        return downloadLocale === 'en'
+          ? { ...prev, downloadsEn: prev.downloadsEn + 1 }
+          : { ...prev, downloadsRu: prev.downloadsRu + 1 };
+      });
+    });
+  }, []);
 
   const handleLocaleChange = (nextLocale: Locale) => {
     if (nextLocale === locale) return;
@@ -96,6 +128,7 @@ export default function App() {
           t={t}
           edition={edition}
           pdfAvailable={pdfAvailable}
+          onDownload={handleDownload}
         />
 
         <main id="main-content">
@@ -106,7 +139,9 @@ export default function App() {
             pdfAvailable={pdfAvailable}
             onOpenReader={() => openReaderAtPage(1)}
             onSwitchLocale={handleLocaleChange}
+            onDownload={handleDownload}
           />
+          <PublicStatsSection locale={locale} t={t} stats={stats} status={statsStatus} />
           <ReaderThesisSection t={t} />
           <TocSection
             t={t}
@@ -121,6 +156,7 @@ export default function App() {
             onOpenPrintModal={() => setPrintModalOpen(true)}
             onOpenReader={() => openReaderAtPage(1)}
             onSwitchLocale={handleLocaleChange}
+            onDownload={handleDownload}
           />
           <DonationSection locale={locale} t={t} />
         </main>
@@ -143,6 +179,7 @@ export default function App() {
         pdfAvailable={pdfAvailable}
         onClose={() => setReaderOpen(false)}
         onSwitchLocale={handleLocaleChange}
+        onDownload={handleDownload}
       />
     </div>
   );

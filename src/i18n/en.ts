@@ -32,6 +32,13 @@ export const en: Translations = {
     filePendingNotice: 'English PDF (Neuromicon_OPUS_EN.pdf) is not available right now.',
     switchToAvailableEdition: 'Read Russian edition (RU)',
   },
+  stats: {
+    ariaLabel: 'Public reading statistics',
+    visitsLabel: 'Visits',
+    downloadsLabel: 'PDF downloads',
+    byEditionLabel: 'By edition',
+    unavailable: 'Unavailable',
+  },
   reader: {
     kicker: 'To the reader',
     heading: 'Problems keep returning when we solve the wrong problem',
@@ -107,8 +114,8 @@ export const en: Translations = {
           { number: 7, title: 'Career: How Not to Stay in a Profession That No Longer Fits You', page: 44 },
           { number: 8, title: 'Business and Leadership: Seeing the System, Not Just the Tasks', page: 48 },
           { number: 9, title: 'Relationships: Understanding the Other Person Without Losing Yourself', page: 53 },
-          { number: 10, title: 'Meaning and Personal Growth: Understanding What You Live For', page: 58 },
-          { number: 11, title: 'Stress and Resilience: When Your Resources Run Short', page: 63 },
+          { number: 10, title: 'Meaning and Personal Growth: Understanding What You Live For', page: 59 },
+          { number: 11, title: 'Stress and Resilience: When Your Resources Run Short', page: 64 },
         ],
       },
       {
@@ -119,13 +126,13 @@ export const en: Translations = {
         epigraph:
           'New solutions often appear not because there is more information but because it is seen differently.',
         rangeLabel: 'Chapters 12–16',
-        startPage: 68,
+        startPage: 69,
         chapters: [
-          { number: 12, title: 'Information All Around Us: Learn to Ask the Right Questions', page: 69 },
-          { number: 13, title: 'Patterns: Why Coincidences Are Not Always Coincidental', page: 74 },
-          { number: 14, title: 'Unexpected Connections: What One Area of Life Can Teach Another', page: 78 },
-          { number: 15, title: 'Beyond the Obvious: How to See the Whole Picture', page: 82 },
-          { number: 16, title: 'Understanding Gives Rise to Opportunities', page: 85 },
+          { number: 12, title: 'Information All Around Us: Learn to Ask the Right Questions', page: 70 },
+          { number: 13, title: 'Patterns: Why Coincidences Are Not Always Coincidental', page: 75 },
+          { number: 14, title: 'Unexpected Connections: What One Area of Life Can Teach Another', page: 79 },
+          { number: 15, title: 'Beyond the Obvious: How to See the Whole Picture', page: 83 },
+          { number: 16, title: 'Understanding Gives Rise to Opportunities', page: 86 },
         ],
       },
       {
@@ -136,11 +143,11 @@ export const en: Translations = {
         epigraph:
           'Understanding by itself does not change a life. Change happens when understanding turns into action.',
         rangeLabel: 'Chapters 17–19',
-        startPage: 91,
+        startPage: 92,
         chapters: [
-          { number: 17, title: 'A Plan That Takes Reality into Account', page: 92 },
-          { number: 18, title: 'Small Changes That Really Work', page: 95 },
-          { number: 19, title: 'How to Tell Whether You Are Heading in the Right Direction', page: 100 },
+          { number: 17, title: 'A Plan That Takes Reality into Account', page: 93 },
+          { number: 18, title: 'Small Changes That Really Work', page: 96 },
+          { number: 19, title: 'How to Tell Whether You Are Heading in the Right Direction', page: 101 },
         ],
       },
       {
@@ -151,22 +158,22 @@ export const en: Translations = {
         epigraph:
           'Human thinking does not develop in isolation. New tools and other people extend the capabilities of each of us.',
         rangeLabel: 'Chapters 20–21',
-        startPage: 105,
+        startPage: 106,
         chapters: [
-          { number: 20, title: 'Artificial Intelligence: A New Tool for Human Thinking', page: 106 },
-          { number: 21, title: 'Collective Intelligence: When the Capabilities of Many Become the Capabilities of Each', page: 111 },
+          { number: 20, title: 'Artificial Intelligence: A New Tool for Human Thinking', page: 107 },
+          { number: 21, title: 'Collective Intelligence: When the Capabilities of Many Become the Capabilities of Each', page: 112 },
         ],
       },
     ],
     backMatter: [
-      { id: 'conclusion', title: 'In Place of a Conclusion', page: 116 },
+      { id: 'conclusion', title: 'In Place of a Conclusion', page: 117 },
       {
         id: 'appendix',
         title: 'Appendix. An Editorial Portrait of the Thinking Behind Neuromicon OPUS',
-        page: 118,
+        page: 119,
       },
-      { id: 'evidence', title: 'Notes on the Evidence', page: 123 },
-      { id: 'sources', title: 'Sources and Recommended Reading', page: 126 },
+      { id: 'evidence', title: 'Notes on the Evidence', page: 124 },
+      { id: 'sources', title: 'Sources and Recommended Reading', page: 127 },
     ],
   },
   printModal: {

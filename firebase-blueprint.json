@@ -1,0 +1,37 @@
+{
+  "entities": {
+    "SiteStats": {
+      "title": "SiteStats",
+      "description": "Public aggregate visit and PDF download counters for NEUROMICON OPUS. Contains no personal data or identifiers.",
+      "type": "object",
+      "properties": {
+        "visits": {
+          "type": "integer",
+          "description": "Total recorded public page visits across all sessions."
+        },
+        "downloadsEn": {
+          "type": "integer",
+          "description": "Total recorded English PDF downloads (Neuromicon_OPUS_EN.pdf)."
+        },
+        "downloadsRu": {
+          "type": "integer",
+          "description": "Total recorded Russian PDF downloads (Neuromicon_OPUS_RU.pdf)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest counter increment."
+        }
+      },
+      "required": ["visits", "downloadsEn", "downloadsRu", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/stats/{statsId}": {
+      "schema": {
+        "$ref": "#/entities/SiteStats"
+      },
+      "description": "Stores the single public aggregate counter document at /stats/public."
+    }
+  }
+}

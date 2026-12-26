@@ -52,6 +52,13 @@ export interface Translations {
     filePendingNotice: string;
     switchToAvailableEdition: string;
   };
+  stats: {
+    ariaLabel: string;
+    visitsLabel: string;
+    downloadsLabel: string;
+    byEditionLabel: string;
+    unavailable: string;
+  };
   reader: {
     kicker: string;
     heading: string;

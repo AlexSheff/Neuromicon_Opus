@@ -9,6 +9,7 @@ interface HeaderProps {
   t: Translations;
   edition: BookEditionConfig;
   pdfAvailable: boolean | null;
+  onDownload: (locale: Locale) => void;
 }
 
 const LOCALES: { code: Locale; label: string }[] = [
@@ -16,7 +17,14 @@ const LOCALES: { code: Locale; label: string }[] = [
   { code: 'ru', label: 'RU' },
 ];
 
-export function Header({ locale, onLocaleChange, t, edition, pdfAvailable }: HeaderProps) {
+export function Header({
+  locale,
+  onLocaleChange,
+  t,
+  edition,
+  pdfAvailable,
+  onDownload,
+}: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const navLinks = [
@@ -94,6 +102,7 @@ export function Header({ locale, onLocaleChange, t, edition, pdfAvailable }: Hea
             <a
               href={edition.pdfPath}
               download={edition.pdfDownloadName}
+              onClick={() => onDownload(locale)}
               className="hidden sm:inline-flex min-h-[38px] items-center gap-2 rounded-lg bg-[#D4B06A] px-4 py-2 text-xs font-semibold text-[#18181A] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#DFC080]"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
@@ -146,7 +155,10 @@ export function Header({ locale, onLocaleChange, t, edition, pdfAvailable }: Hea
               <a
                 href={edition.pdfPath}
                 download={edition.pdfDownloadName}
-                onClick={() => setMenuOpen(false)}
+                onClick={() => {
+                  onDownload(locale);
+                  setMenuOpen(false);
+                }}
                 className="mt-2 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#D4B06A] px-4 py-2 text-sm font-semibold text-[#18181A] transition-colors duration-150 hover:bg-[#DFC080] sm:hidden"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
