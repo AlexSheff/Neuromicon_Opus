@@ -1,10 +1,8 @@
 import {
   doc,
   getDoc,
-  increment,
+  runTransaction,
   serverTimestamp,
-  setDoc,
-  updateDoc,
 } from 'firebase/firestore';
 import type { Locale } from '../config';
 import { db, handleFirestoreError, OperationType } from './firebase';
@@ -28,7 +26,7 @@ const lastDownloadAt: Record<Locale, number> = {
   ru: 0,
 };
 
-let visitIncrementPromise: Promise<PublicStats | null> | null = null;
+let visitLoadPromise: Promise<PublicStats | null> | null = null;
 
 function normalizeStats(data: Record<string, unknown> | undefined): PublicStats {
   return {
@@ -60,51 +58,42 @@ export async function fetchPublicStats(): Promise<PublicStats> {
   }
 }
 
-async function incrementCounter(field: CounterField): Promise<void> {
+/**
+ * Atomically creates /stats/public on first write or increments the chosen counter by +1.
+ * Uses runTransaction because updateDoc on a missing document returns permission-denied
+ * under strict Firestore rules instead of not-found.
+ */
+async function incrementCounter(field: CounterField): Promise<PublicStats> {
   const ref = getStatsRef();
   try {
-    await updateDoc(ref, {
-      [field]: increment(1),
-      updatedAt: serverTimestamp(),
-    });
-  } catch (error) {
-    const code =
-      typeof error === 'object' && error !== null && 'code' in error
-        ? String((error as { code: unknown }).code)
-        : '';
-
-    // Bootstrap the single stats document once if it does not exist yet
-    if (code === 'not-found') {
-      try {
-        await setDoc(ref, {
+    return await runTransaction(db, async (tx) => {
+      const snap = await tx.get(ref);
+      if (!snap.exists()) {
+        const initial: PublicStats = {
           visits: field === 'visits' ? 1 : 0,
           downloadsEn: field === 'downloadsEn' ? 1 : 0,
           downloadsRu: field === 'downloadsRu' ? 1 : 0,
+        };
+        tx.set(ref, {
+          ...initial,
           updatedAt: serverTimestamp(),
         });
-        return;
-      } catch (createError) {
-        // If another visitor created the doc first, retry a single +1 update
-        const createCode =
-          typeof createError === 'object' && createError !== null && 'code' in createError
-            ? String((createError as { code: unknown }).code)
-            : '';
-        if (createCode === 'permission-denied') {
-          try {
-            await updateDoc(ref, {
-              [field]: increment(1),
-              updatedAt: serverTimestamp(),
-            });
-            return;
-          } catch (retryError) {
-            handleFirestoreError(retryError, OperationType.UPDATE, STATS_PATH);
-          }
-        }
-        handleFirestoreError(createError, OperationType.CREATE, STATS_PATH);
+        return initial;
       }
-    }
 
-    handleFirestoreError(error, OperationType.UPDATE, STATS_PATH);
+      const current = normalizeStats(snap.data());
+      const next: PublicStats = {
+        ...current,
+        [field]: current[field] + 1,
+      };
+      tx.update(ref, {
+        [field]: next[field],
+        updatedAt: serverTimestamp(),
+      });
+      return next;
+    });
+  } catch (error) {
+    handleFirestoreError(error, OperationType.WRITE, STATS_PATH);
   }
 }
 
@@ -125,56 +114,52 @@ function markVisitCountedInSession(): void {
 }
 
 /**
- * Loads current public stats and records at most one visit per browser tab session.
- * Returns null only if stats cannot be fetched (caller shows an honest unavailable state).
+ * Loads current public stats and atomically records at most one visit per browser tab session.
+ * Returns null only if stats cannot be read at all.
  */
 export async function loadAndRecordVisit(): Promise<PublicStats | null> {
-  if (visitIncrementPromise) {
-    return visitIncrementPromise;
+  if (visitLoadPromise) {
+    return visitLoadPromise;
   }
 
-  visitIncrementPromise = (async () => {
-    const current = await fetchPublicStats();
+  visitLoadPromise = (async () => {
     if (hasCountedVisitInSession()) {
-      return current;
+      return await fetchPublicStats();
     }
 
     try {
-      await incrementCounter('visits');
+      const updated = await incrementCounter('visits');
       markVisitCountedInSession();
-      return {
-        ...current,
-        visits: current.visits + 1,
-      };
+      return updated;
     } catch {
-      return current;
+      // Fall back to read-only real counts if writing fails (e.g. quota reached)
+      return await fetchPublicStats();
     }
   })();
 
   try {
-    return await visitIncrementPromise;
+    return await visitLoadPromise;
   } catch {
-    visitIncrementPromise = null;
+    visitLoadPromise = null;
     return null;
   }
 }
 
 /**
  * Records a single PDF download for the chosen edition, debounced against rapid double clicks.
- * Returns true if the increment was written successfully.
+ * Returns the updated server totals on success, or null if skipped/failed.
  */
-export async function recordPdfDownload(locale: Locale): Promise<boolean> {
+export async function recordPdfDownload(locale: Locale): Promise<PublicStats | null> {
   const now = Date.now();
   if (now - lastDownloadAt[locale] < DOWNLOAD_COOLDOWN_MS) {
-    return false;
+    return null;
   }
   lastDownloadAt[locale] = now;
 
   const field: CounterField = locale === 'en' ? 'downloadsEn' : 'downloadsRu';
   try {
-    await incrementCounter(field);
-    return true;
+    return await incrementCounter(field);
   } catch {
-    return false;
+    return null;
   }
 }

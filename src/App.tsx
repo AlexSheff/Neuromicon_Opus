@@ -90,12 +90,8 @@ export default function App() {
   const handleDownload = useCallback((downloadLocale: Locale) => {
     void recordPdfDownload(downloadLocale).then((updated) => {
       if (!updated) return;
-      setStats((prev) => {
-        if (!prev) return prev;
-        return downloadLocale === 'en'
-          ? { ...prev, downloadsEn: prev.downloadsEn + 1 }
-          : { ...prev, downloadsRu: prev.downloadsRu + 1 };
-      });
+      setStats(updated);
+      setStatsStatus('ready');
     });
   }, []);
 
