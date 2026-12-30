@@ -1,4 +1,4 @@
-import { BookOpen, Download, Languages, Printer } from 'lucide-react';
+import { BookOpen, Download, Headphones, Languages, Printer } from 'lucide-react';
 import type { BookEditionConfig, Locale } from '../config';
 import type { Translations } from '../i18n/types';
 
@@ -7,6 +7,7 @@ interface DownloadSectionProps {
   t: Translations;
   edition: BookEditionConfig;
   pdfAvailable: boolean | null;
+  epubAvailable: boolean | null;
   onOpenPrintModal: () => void;
   onOpenReader: () => void;
   onSwitchLocale: (locale: Locale) => void;
@@ -18,6 +19,7 @@ export function DownloadSection({
   t,
   edition,
   pdfAvailable,
+  epubAvailable,
   onOpenPrintModal,
   onOpenReader,
   onSwitchLocale,
@@ -25,6 +27,9 @@ export function DownloadSection({
 }: DownloadSectionProps) {
   const otherLocale: Locale = locale === 'en' ? 'ru' : 'en';
   const isPending = pdfAvailable === false;
+  const isEpubReady = Boolean(
+    edition.epubPath && edition.epubDownloadName && epubAvailable !== false
+  );
 
   return (
     <section
@@ -75,6 +80,18 @@ export function DownloadSection({
                 </>
               )}
 
+              {isEpubReady && edition.epubPath && edition.epubDownloadName && (
+                <a
+                  href={edition.epubPath}
+                  download={edition.epubDownloadName}
+                  onClick={() => onDownload(locale)}
+                  className="inline-flex min-h-[48px] items-center gap-2 rounded-lg border border-[#38383F] bg-[#1F1F23] px-5 py-3 text-sm font-medium text-[#ECE7DD] whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-[#D4B06A]/70 hover:text-[#D4B06A]"
+                >
+                  <Headphones className="h-4 w-4" aria-hidden="true" />
+                  <span>{t.download.audioEpubCta}</span>
+                </a>
+              )}
+
               <button
                 type="button"
                 onClick={onOpenPrintModal}
@@ -106,6 +123,24 @@ export function DownloadSection({
                 </>
               )}
             </p>
+
+            {isEpubReady && edition.epubDownloadName && (
+              <p className="mt-1.5 text-xs text-[#938D82] tabular-nums">
+                <span>{edition.epubDownloadName}</span>
+                {edition.epubSizeLabel && (
+                  <>
+                    <span aria-hidden="true" className="mx-2">
+                      ·
+                    </span>
+                    <span>{edition.epubSizeLabel}</span>
+                  </>
+                )}
+                <span aria-hidden="true" className="mx-2">
+                  —
+                </span>
+                <span>{t.download.audioEpubNote}</span>
+              </p>
+            )}
           </div>
         </div>
 

@@ -26,12 +26,31 @@ function readInitialLocale(): Locale {
   return DEFAULT_LOCALE;
 }
 
+async function checkAssetAvailable(
+  url: string,
+  signal: AbortSignal
+): Promise<boolean | null | 'aborted'> {
+  try {
+    const res = await fetch(url, { method: 'HEAD', signal });
+    if (res.status === 405) return null;
+    const contentType = (res.headers.get('content-type') || '').toLowerCase();
+    // SPA hosts/404 fallbacks often return HTTP 200 with text/html instead of a binary asset
+    return res.ok && !contentType.includes('text/html');
+  } catch (error: unknown) {
+    if (error instanceof DOMException && error.name === 'AbortError') {
+      return 'aborted';
+    }
+    return false;
+  }
+}
+
 export default function App() {
   const [locale, setLocale] = useState<Locale>(readInitialLocale);
   const [printModalOpen, setPrintModalOpen] = useState(false);
   const [readerOpen, setReaderOpen] = useState(false);
   const [readerPage, setReaderPage] = useState(1);
   const [pdfAvailable, setPdfAvailable] = useState<boolean | null>(null);
+  const [epubAvailable, setEpubAvailable] = useState<boolean | null>(null);
   const [stats, setStats] = useState<PublicStats | null>(null);
   const [statsStatus, setStatsStatus] = useState<'loading' | 'ready' | 'error'>('loading');
 
@@ -68,24 +87,31 @@ export default function App() {
     const controller = new AbortController();
     setPdfAvailable(null);
 
-    fetch(edition.pdfPath, { method: 'HEAD', signal: controller.signal })
-      .then((res) => {
-        if (res.status === 405) {
-          setPdfAvailable(null);
-          return;
-        }
-        const contentType = (res.headers.get('content-type') || '').toLowerCase();
-        // SPA hosts/404 fallbacks often return HTTP 200 with text/html instead of a PDF
-        const isRealFile = res.ok && !contentType.includes('text/html');
-        setPdfAvailable(isRealFile);
-      })
-      .catch((error: unknown) => {
-        if (error instanceof DOMException && error.name === 'AbortError') return;
-        setPdfAvailable(false);
-      });
+    void checkAssetAvailable(edition.pdfPath, controller.signal).then((result) => {
+      if (result !== 'aborted') {
+        setPdfAvailable(result);
+      }
+    });
 
     return () => controller.abort();
   }, [edition.pdfPath]);
+
+  useEffect(() => {
+    if (!edition.epubPath) {
+      setEpubAvailable(false);
+      return;
+    }
+    const controller = new AbortController();
+    setEpubAvailable(null);
+
+    void checkAssetAvailable(edition.epubPath, controller.signal).then((result) => {
+      if (result !== 'aborted') {
+        setEpubAvailable(result);
+      }
+    });
+
+    return () => controller.abort();
+  }, [edition.epubPath]);
 
   const handleDownload = useCallback((downloadLocale: Locale) => {
     void recordPdfDownload(downloadLocale).then((updated) => {
@@ -133,6 +159,7 @@ export default function App() {
             t={t}
             edition={edition}
             pdfAvailable={pdfAvailable}
+            epubAvailable={epubAvailable}
             onOpenReader={() => openReaderAtPage(1)}
             onSwitchLocale={handleLocaleChange}
             onDownload={handleDownload}
@@ -149,6 +176,7 @@ export default function App() {
             t={t}
             edition={edition}
             pdfAvailable={pdfAvailable}
+            epubAvailable={epubAvailable}
             onOpenPrintModal={() => setPrintModalOpen(true)}
             onOpenReader={() => openReaderAtPage(1)}
             onSwitchLocale={handleLocaleChange}

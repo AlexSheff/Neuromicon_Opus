@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { BookOpen, Download, Languages } from 'lucide-react';
+import { BookOpen, Download, Headphones, Languages } from 'lucide-react';
 import { BOOK_CONFIG, type BookEditionConfig, type Locale } from '../config';
 import type { Translations } from '../i18n/types';
 
@@ -8,6 +8,7 @@ interface HeroSectionProps {
   t: Translations;
   edition: BookEditionConfig;
   pdfAvailable: boolean | null;
+  epubAvailable: boolean | null;
   onOpenReader: () => void;
   onSwitchLocale: (locale: Locale) => void;
   onDownload: (locale: Locale) => void;
@@ -18,6 +19,7 @@ export function HeroSection({
   t,
   edition,
   pdfAvailable,
+  epubAvailable,
   onOpenReader,
   onSwitchLocale,
   onDownload,
@@ -29,6 +31,9 @@ export function HeroSection({
   }, [edition.coverImagePath]);
   const otherLocale: Locale = locale === 'en' ? 'ru' : 'en';
   const isPending = pdfAvailable === false;
+  const isEpubReady = Boolean(
+    edition.epubPath && edition.epubDownloadName && epubAvailable !== false
+  );
 
   return (
     <section id="top" className="bg-[#18181A] px-6 pb-20 pt-14 md:pb-28 md:pt-20">
@@ -90,38 +95,47 @@ export function HeroSection({
             </div>
           )}
 
-          <p className="mt-5 text-xs text-[#938D82] tabular-nums">
+          <p className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-xs text-[#938D82] tabular-nums">
             <span>{edition.pdfDownloadName}</span>
             {edition.pdfSizeLabel && (
               <>
-                <span aria-hidden="true" className="mx-2">
-                  ·
-                </span>
+                <span aria-hidden="true">·</span>
                 <span>{edition.pdfSizeLabel}</span>
               </>
             )}
             {edition.pdfPagesCount && (
               <>
-                <span aria-hidden="true" className="mx-2">
-                  ·
-                </span>
+                <span aria-hidden="true">·</span>
                 <span>
                   {edition.pdfPagesCount} {t.hero.pagesShort}
                 </span>
               </>
             )}
-            <span aria-hidden="true" className="mx-2">
-              ·
-            </span>
+            {isEpubReady && edition.epubPath && edition.epubDownloadName && (
+              <>
+                <span aria-hidden="true">·</span>
+                <a
+                  href={edition.epubPath}
+                  download={edition.epubDownloadName}
+                  onClick={() => onDownload(locale)}
+                  className="inline-flex items-center gap-1 underline decoration-[#3E3E45] underline-offset-4 transition-colors duration-150 hover:text-[#ECE7DD] hover:decoration-[#D4B06A]"
+                >
+                  <Headphones className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>
+                    {t.hero.audioEpubLink}
+                    {edition.epubSizeLabel ? ` (${edition.epubSizeLabel})` : ''}
+                  </span>
+                </a>
+              </>
+            )}
+            <span aria-hidden="true">·</span>
             <a
               href="#contents"
               className="underline decoration-[#3E3E45] underline-offset-4 transition-colors duration-150 hover:text-[#ECE7DD] hover:decoration-[#D4B06A]"
             >
               {t.hero.contentsLink}
             </a>
-            <span aria-hidden="true" className="mx-2">
-              ·
-            </span>
+            <span aria-hidden="true">·</span>
             <a
               href="#support"
               className="underline decoration-[#3E3E45] underline-offset-4 transition-colors duration-150 hover:text-[#ECE7DD] hover:decoration-[#D4B06A]"

@@ -51,6 +51,7 @@ export interface Translations {
     coverAlt: string;
     filePendingNotice: string;
     switchToAvailableEdition: string;
+    audioEpubLink: string;
   };
   stats: {
     ariaLabel: string;
@@ -95,6 +96,8 @@ export interface Translations {
     heading: string;
     lead: string;
     downloadCta: string;
+    audioEpubCta: string;
+    audioEpubNote: string;
     readCta: string;
     printTocCta: string;
     pagesShort: string;

@@ -13,6 +13,9 @@ export interface BookEditionConfig {
   /** Leave undefined until the file is uploaded and exact page count is known. */
   pdfPagesCount?: number;
   coverImagePath: string;
+  epubPath?: string;
+  epubDownloadName?: string;
+  epubSizeLabel?: string;
 }
 
 export interface DonationPreset {
@@ -44,6 +47,9 @@ export const BOOK_CONFIG = {
       pdfSizeLabel: '5.7 MB',
       pdfPagesCount: 127,
       coverImagePath: './assets/neuromicon-opus-cover-en.jpg',
+      epubPath: './assets/Audio_script_EN.epub',
+      epubDownloadName: 'Audio_script_EN.epub',
+      epubSizeLabel: '132 KB',
     },
     ru: {
       pdfPath: './assets/Neuromicon_OPUS_RU.pdf',
@@ -51,6 +57,9 @@ export const BOOK_CONFIG = {
       pdfSizeLabel: '5,3 МБ',
       pdfPagesCount: 128,
       coverImagePath: './assets/neuromicon-opus-cover.jpg',
+      epubPath: './assets/Audio_script_RU.epub',
+      epubDownloadName: 'Audio_script_RU.epub',
+      epubSizeLabel: '149 КБ',
     },
   } satisfies Record<Locale, BookEditionConfig>,
 
