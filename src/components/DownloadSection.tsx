@@ -88,7 +88,7 @@ export function DownloadSection({
                   className="inline-flex min-h-[48px] items-center gap-2 rounded-lg border border-[#38383F] bg-[#1F1F23] px-5 py-3 text-sm font-medium text-[#ECE7DD] whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-[#D4B06A]/70 hover:text-[#D4B06A]"
                 >
                   <Headphones className="h-4 w-4" aria-hidden="true" />
-                  <span>{t.download.audioEpubCta}</span>
+                  <span>{t.download.epubCta}</span>
                 </a>
               )}
 
@@ -138,7 +138,7 @@ export function DownloadSection({
                 <span aria-hidden="true" className="mx-2">
                   —
                 </span>
-                <span>{t.download.audioEpubNote}</span>
+                <span>{t.download.epubNote}</span>
               </p>
             )}
           </div>

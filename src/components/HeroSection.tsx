@@ -64,6 +64,18 @@ export function HeroSection({
                   <span>{t.hero.switchToAvailableEdition}</span>
                 </button>
 
+                {isEpubReady && edition.epubPath && edition.epubDownloadName && (
+                  <a
+                    href={edition.epubPath}
+                    download={edition.epubDownloadName}
+                    onClick={() => onDownload(locale)}
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#34343A] bg-[#1F1F23] px-4 py-2.5 text-sm font-medium text-[#ECE7DD] whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-[#D4B06A]/70 hover:text-[#D4B06A]"
+                  >
+                    <Headphones className="h-4 w-4" aria-hidden="true" />
+                    <span>{t.hero.epubCta}</span>
+                  </a>
+                )}
+
                 <a
                   href="#contents"
                   className="inline-flex min-h-[44px] items-center rounded-lg border border-[#34343A] px-4 py-2.5 text-sm font-medium text-[#ECE7DD] whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-[#D4B06A]/70 hover:text-[#D4B06A]"
@@ -92,6 +104,18 @@ export function HeroSection({
                 <BookOpen className="h-4 w-4" aria-hidden="true" />
                 <span>{t.hero.readCta}</span>
               </button>
+
+              {isEpubReady && edition.epubPath && edition.epubDownloadName && (
+                <a
+                  href={edition.epubPath}
+                  download={edition.epubDownloadName}
+                  onClick={() => onDownload(locale)}
+                  className="inline-flex min-h-[48px] items-center gap-2 rounded-lg border border-[#34343A] bg-[#1F1F23] px-5 py-3 text-sm font-medium text-[#ECE7DD] whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-[#D4B06A]/70 hover:text-[#D4B06A]"
+                >
+                  <Headphones className="h-4 w-4" aria-hidden="true" />
+                  <span>{t.hero.epubCta}</span>
+                </a>
+              )}
             </div>
           )}
 
@@ -111,23 +135,6 @@ export function HeroSection({
                 </span>
               </>
             )}
-            {isEpubReady && edition.epubPath && edition.epubDownloadName && (
-              <>
-                <span aria-hidden="true">·</span>
-                <a
-                  href={edition.epubPath}
-                  download={edition.epubDownloadName}
-                  onClick={() => onDownload(locale)}
-                  className="inline-flex items-center gap-1 underline decoration-[#3E3E45] underline-offset-4 transition-colors duration-150 hover:text-[#ECE7DD] hover:decoration-[#D4B06A]"
-                >
-                  <Headphones className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>
-                    {t.hero.audioEpubLink}
-                    {edition.epubSizeLabel ? ` (${edition.epubSizeLabel})` : ''}
-                  </span>
-                </a>
-              </>
-            )}
             <span aria-hidden="true">·</span>
             <a
               href="#contents"
@@ -143,6 +150,20 @@ export function HeroSection({
               {t.hero.supportLink}
             </a>
           </p>
+
+          {isEpubReady && edition.epubDownloadName && (
+            <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#938D82] tabular-nums">
+              <span>{edition.epubDownloadName}</span>
+              {edition.epubSizeLabel && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span>{edition.epubSizeLabel}</span>
+                </>
+              )}
+              <span aria-hidden="true">—</span>
+              <span>{t.hero.epubNote}</span>
+            </p>
+          )}
         </div>
 
         <div className="mx-auto w-full max-w-[300px] lg:mx-0 lg:justify-self-end">
